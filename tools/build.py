@@ -15,6 +15,7 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 def outputs():
     for theme in ("dark", "light"):
         yield f"header-{theme}-v2.svg", cards.header(theme)
+        yield f"header-mobile-{theme}.svg", cards.header_mobile(theme)
         yield f"study-workspace-v2-{theme}.svg", cards.study(theme)
         yield f"study-workspace-v2-mobile-{theme}.svg", cards.study(theme, mobile=True)
         yield f"test-scores-{theme}.svg", cards.scores(theme)
