@@ -1,8 +1,8 @@
 """Card templates. Each function returns a finished SVG for one theme."""
 
 import facts as p
-from svg import esc
-from tokens import FONT, THEMES
+from svg import document, esc, num, text
+from tokens import CARD_WIDTH, FONT, PADDING, RADIUS, ROW_GAP, STACK_GAP, THEMES, TYPE
 
 
 def header(theme):
@@ -44,3 +44,59 @@ def header(theme):
   </g>
 </svg>
 """
+
+
+def panel(c, height):
+    """The rounded card surface, drawn on the half pixel so its outline is crisp."""
+    return (f'<rect x=".5" y=".5" width="{CARD_WIDTH - 1}" height="{height - 1}" rx="{RADIUS}" '
+            f'fill="{c["surface"]}" stroke="{c["line"]}"/>')
+
+
+def pill(c, x, y, width, label, label_x):
+    return (f'<rect x="{x}" y="{y}" width="{width}" height="25" rx="6" fill="{c["chip"]}"/>'
+            + text(label_x, y + 17, label, c["accent"], TYPE["chip"]))
+
+
+def pair(c, height, left, right, mobile):
+    """Two cards: side by side on desktop, stacked on a phone."""
+    shift = f"0 {height + STACK_GAP}" if mobile else f"{CARD_WIDTH + ROW_GAP} 0"
+    return f'<g font-family="{FONT}">{left}<g transform="translate({shift})">{right}</g></g>'
+
+
+def size(height, mobile):
+    if mobile:
+        return CARD_WIDTH, height * 2 + STACK_GAP
+    return CARD_WIDTH * 2 + ROW_GAP, height
+
+
+LAPTOP = ('<g transform="translate(286 62)" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+          '<rect x="6" y="0" width="76" height="48" rx="4" fill="{chip}" stroke="{line}" stroke-width="1.5"/>'
+          '<path d="M12 13h64" stroke="{line}"/><g fill="{muted}" stroke="none"><circle cx="14" cy="7" r="1.2"/>'
+          '<circle cx="19" cy="7" r="1.2"/><circle cx="24" cy="7" r="1.2"/></g>'
+          '<path d="m30 22-7 7 7 7m28-14 7 7-7 7m-9-18-10 22" stroke="{accent}" stroke-width="1.8"/>'
+          '<path d="M0 53h88l-6 6H6l-6-6Z" stroke="{muted}" stroke-width="1.3"/>'
+          '<path d="M35 53h18" stroke="{line}" stroke-width="2"/></g>')
+
+
+def study(theme, mobile=False):
+    c = THEMES[theme]
+    height = 236
+    left = (panel(c, height)
+            + text(PADDING, 35, "STUDY / NIS", c["muted"], TYPE["eyebrow"])
+            + text(PADDING, 85, f"GPA {p.GPA}", c["text"], TYPE["title"])
+            + text(PADDING, 119, p.AP, c["muted"], TYPE["body"])
+            + text(PADDING, 144, p.SCHOOL, c["muted"], TYPE["body"])
+            + text(PADDING, 175, p.TRANSFER, c["accent"], TYPE["note"])
+            + pill(c, PADDING, 195, 161, p.OLYMPIADS, 35))
+    right = (panel(c, height)
+             + text(PADDING, 35, "WORKSPACE / CODE", c["muted"], TYPE["eyebrow"])
+             + LAPTOP.format(**c)
+             + text(PADDING, 85, "Dev setup", c["text"], TYPE["title"])
+             + text(PADDING, 119, "Code, study, and build.", c["muted"], TYPE["body"])
+             + text(PADDING, 144, "My everyday workspace.", c["muted"], TYPE["body"])
+             + pill(c, PADDING, 195, 76, "VS Code", 35)
+             + pill(c, 108, 195, 91, "Git / GitHub", 119))
+    desc = (f"GPA {p.GPA}. AP (Advanced Placement) Computer Science at {p.SCHOOL}. "
+            f"Transfer to NIS Astana Nura in progress. {p.OLYMPIADS}. "
+            "A developer workspace for code, study, and building. VS Code, Git, and GitHub.")
+    return document(*size(height, mobile), "Study and workspace", desc, pair(c, height, left, right, mobile))
