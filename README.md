@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/header-mobile-dark.svg">
   <source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/header-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-v2.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light-v2.svg">
-  <img alt="Aldiyar Idirov — competitive programming, web development, and hardware. GPA 4.6, SAT 1600, IELTS 8.0." src="assets/header-light-v2.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-v3.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light-v3.svg">
+  <img alt="Aldiyar Idirov — competitive programming, web development, and hardware. GPA 4.6, SAT 1600, IELTS 8.0." src="assets/header-light-v3.svg" width="100%">
 </picture>
 
 NIS student working on web applications and a device of my own. Learning through projects and programming olympiads.
@@ -25,7 +25,7 @@ NIS student working on web applications and a device of my own. Learning through
 
 ## Study & workspace
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/study-workspace-v2-mobile-dark.svg"><source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/study-workspace-v2-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/study-workspace-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/study-workspace-v2-light.svg"><img alt="GPA 4.6. AP Computer Science. Programming olympiads. Developer workspace with VS Code, Git, and GitHub." src="assets/study-workspace-v2-light.svg" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/study-workspace-v3-mobile-dark.svg"><source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/study-workspace-v3-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/study-workspace-v3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/study-workspace-v3-light.svg"><img alt="GPA 4.6. AP Computer Science. Programming olympiads. Developer workspace with VS Code, Git, and GitHub." src="assets/study-workspace-v3-light.svg" width="100%"></picture></p>
 
 ## Test scores
 
