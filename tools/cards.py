@@ -147,7 +147,7 @@ def sat_card(c):
     rows = [(name, str(score), (score - 200) / 100) for name, score in sat["sections"]]
     return (panel(c, SCORE_HEIGHT)
             + text(PADDING, 35, "TEST / SAT", c["muted"], TYPE["eyebrow"])
-            + badge(c, "Perfect score" if sat["total"] == sat["max"] else "Digital SAT")
+            + (badge(c, "Perfect score") if sat["total"] == sat["max"] else "")
             + score_line(c, str(sat["total"]), f'/ {sat["max"]}')
             + meter_rows(c, rows, 6, .3, .15))
 
@@ -162,3 +162,14 @@ def ielts_card(c):
             + (badge(c, f"Band 9 in {len(top)} skills") if len(top) > 1 else "")
             + score_line(c, f'{ielts["overall"]:.1f}', "overall band")
             + meter_rows(c, rows, 9, .3, .25))
+
+
+def scores(theme, mobile=False):
+    c = THEMES[theme]
+    sat, ielts = p.SAT, p.IELTS
+    sections = ", ".join(f"{score} in {name}" for name, score in sat["sections"])
+    bands = ", ".join(f"{band:.1f} in {name}" for name, band in ielts["bands"])
+    desc = (f'SAT {sat["total"]} out of {sat["max"]}: {sections}. '
+            f'IELTS overall band {ielts["overall"]:.1f}, with {bands}.')
+    body = pair(c, SCORE_HEIGHT, sat_card(c), ielts_card(c), mobile)
+    return document(*size(SCORE_HEIGHT, mobile), "Test scores", desc, body)
