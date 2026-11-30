@@ -7,7 +7,9 @@ from tokens import CARD_WIDTH, FONT, PADDING, RADIUS, ROW_GAP, STACK_GAP, THEMES
 
 def header(theme):
     c = THEMES[theme]
-    labels = [(p.AP, False), ("NIS Hub", False), (f"GPA {p.GPA}", True)]
+    # Results are highlighted so a reader sees them first.
+    labels = [(p.AP, False), ("NIS Hub", False), (f"GPA {p.GPA}", True),
+              (f'SAT {p.SAT["total"]}', True), (f'IELTS {p.IELTS["overall"]:.1f}', True)]
     chips, x = [], 67
     for label, lit in labels:
         width = chip_width(label, bold=lit)
