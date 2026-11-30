@@ -150,3 +150,15 @@ def sat_card(c):
             + badge(c, "Perfect score" if sat["total"] == sat["max"] else "Digital SAT")
             + score_line(c, str(sat["total"]), f'/ {sat["max"]}')
             + meter_rows(c, rows, 6, .3, .15))
+
+
+def ielts_card(c):
+    ielts = p.IELTS
+    top = [name for name, band in ielts["bands"] if band == 9.0]
+    # Bands run from 0 to 9, so the meter has nine steps and can end on a half band.
+    rows = [(name, f"{band:.1f}", band) for name, band in ielts["bands"]]
+    return (panel(c, SCORE_HEIGHT)
+            + text(PADDING, 35, "TEST / IELTS", c["muted"], TYPE["eyebrow"])
+            + (badge(c, f"Band 9 in {len(top)} skills") if len(top) > 1 else "")
+            + score_line(c, f'{ielts["overall"]:.1f}', "overall band")
+            + meter_rows(c, rows, 9, .3, .25))
