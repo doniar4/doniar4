@@ -48,6 +48,36 @@ def header(theme):
 """
 
 
+def header_mobile(theme):
+    """The banner for phones: larger type, the focus on two lines, chips in two rows."""
+    c = THEMES[theme]
+    width, height = CARD_WIDTH, 246
+    first, *rest = p.FOCUS.split(" · ")
+    rows = [[(p.AP, False), ("NIS Hub", False)],
+            [(f"GPA {p.GPA}", True), (f'SAT {p.SAT["total"]}', True), (f'IELTS {p.IELTS["overall"]:.1f}', True)]]
+    chip_svg = ""
+    for r, row in enumerate(rows):
+        x, y = 44, 164 + r * 33
+        for label, lit in row:
+            w = chip_width(label, bold=lit)
+            chip_svg += (f'<rect x="{x}" y="{y}" width="{w}" height="25" rx="6" '
+                         + (f'fill="{c["chip"]}"/>' if lit else f'fill="none" stroke="{c["line"]}"/>')
+                         + text(x + w / 2, y + 17, label, c["accent"] if lit else c["muted"],
+                                {"size": 11, "weight": 600 if lit else 500}, text_anchor="middle"))
+            x += w + 8
+    body = (f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="16" fill="{c["surface"]}" stroke="{c["line"]}"/>'
+            f'<path d="M24 30v186" stroke="{c["accent"]}" stroke-width="3" stroke-linecap="round"/>'
+            f'<g font-family="{FONT}">'
+            + text(44, 46, p.FIELD, c["muted"], {"size": 11, "weight": 500, "tracking": 1.6})
+            + text(42, 94, p.NAME, c["text"], {"size": 40, "weight": 700, "tracking": -1.3})
+            + text(44, 124, first, c["muted"], {"size": 15, "weight": 400})
+            + text(44, 145, " · ".join(rest), c["muted"], {"size": 15, "weight": 400})
+            + chip_svg + "</g>")
+    desc = (f"Competitive programming, web development, and hardware. NIS student studying {p.AP}. "
+            f'GPA {p.GPA}, SAT {p.SAT["total"]}, IELTS {p.IELTS["overall"]:.1f}.')
+    return document(width, height, p.NAME, desc, body)
+
+
 def panel(c, height):
     """The rounded card surface, drawn on the half pixel so its outline is crisp."""
     return (f'<rect x=".5" y=".5" width="{CARD_WIDTH - 1}" height="{height - 1}" rx="{RADIUS}" '
