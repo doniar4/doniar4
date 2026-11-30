@@ -8,7 +8,7 @@ NAME = "Aldiyar Idirov"
 FIELD = "COMPUTER SCIENCE / NIS"
 FOCUS = "Competitive programming · Web development · Hardware"
 
-GPA = "4.93"
+GPA = "4.6"
 AP = "AP Computer Science"
 SCHOOL = "Nazarbayev Intellectual Schools"
 TRANSFER = "NIS Astana Nura · transfer in progress"
