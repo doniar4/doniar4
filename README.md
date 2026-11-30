@@ -25,6 +25,10 @@ NIS student working on web applications and a device of my own. Learning through
 
 <p><picture><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/study-workspace-v2-mobile-dark.svg"><source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/study-workspace-v2-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/study-workspace-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/study-workspace-v2-light.svg"><img alt="GPA 4.6. AP Computer Science. Programming olympiads. Developer workspace with VS Code, Git, and GitHub." src="assets/study-workspace-v2-light.svg" width="100%"></picture></p>
 
+## Test scores
+
+<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/test-scores-mobile-dark.svg"><source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/test-scores-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/test-scores-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/test-scores-light.svg"><img alt="Test scores" src="assets/test-scores-light.svg" width="100%"></picture></p>
+
 ## Toolbox
 
 <p><sub>01</sub> <strong>Web development</strong><br>HTML · CSS · JavaScript · TypeScript<br>React · Next.js</p>
