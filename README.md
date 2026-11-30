@@ -27,7 +27,7 @@ NIS student working on web applications and a device of my own. Learning through
 
 ## Test scores
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/test-scores-mobile-dark.svg"><source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/test-scores-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/test-scores-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/test-scores-light.svg"><img alt="Test scores" src="assets/test-scores-light.svg" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="assets/test-scores-mobile-dark.svg"><source media="(prefers-color-scheme: light) and (max-width: 767px)" srcset="assets/test-scores-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/test-scores-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/test-scores-light.svg"><img alt="SAT 1600 out of 1600: 800 in Reading and Writing, 800 in Math. IELTS overall band 8.0, with 9.0 in Reading and 9.0 in Listening." src="assets/test-scores-light.svg" width="100%"></picture></p>
 
 ## Toolbox
 
