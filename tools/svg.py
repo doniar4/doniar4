@@ -60,3 +60,26 @@ def measure(label, size, bold=False):
 
 def chip_width(label, size=11, bold=False, padding=13):
     return round(measure(label, size, bold) + padding * 2)
+
+
+# The meters fill once, segment by segment, when the card loads. With reduced
+# motion the filled state is shown straight away.
+METER_STYLE = ("<style>@keyframes fill{from{opacity:0}}.seg{animation:fill .5s cubic-bezier(.2,.7,.2,1) both}"
+               "@media(prefers-reduced-motion:reduce){.seg{animation:none}}</style>")
+
+
+def meter(x, y, width, steps, value, track, fill, delay=0.0, gap=3, height=8):
+    """A segmented bar: one segment per step of the test's own scale.
+
+    `value` counts filled steps and may end on a half step, e.g. 7.5 of 9.
+    """
+    seg = (width - gap * (steps - 1)) / steps
+    out = []
+    for i in range(steps):
+        left = x + i * (seg + gap)
+        out.append(f'<rect {attrs(x=left, y=y, width=seg, height=height, rx=2, fill=track)}/>')
+        part = min(1.0, max(0.0, value - i))
+        if part:
+            out.append(f'<rect class="seg" style="animation-delay:{num(delay + i * .06)}s" '
+                       f'{attrs(x=left, y=y, width=seg * part, height=height, rx=2, fill=fill)}/>')
+    return "".join(out)
