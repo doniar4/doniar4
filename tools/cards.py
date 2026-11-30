@@ -80,21 +80,22 @@ LAPTOP = ('<g transform="translate(286 62)" fill="none" stroke-linecap="round" s
 
 def study(theme, mobile=False):
     c = THEMES[theme]
-    height = 236
+    # Same height as the In progress row, so the two rows line up on the page.
+    height = 212
     left = (panel(c, height)
             + text(PADDING, 35, "STUDY / NIS", c["muted"], TYPE["eyebrow"])
             + text(PADDING, 85, f"GPA {p.GPA}", c["text"], TYPE["title"])
             + text(PADDING, 119, p.AP, c["muted"], TYPE["body"])
             + text(PADDING, 144, p.SCHOOL, c["muted"], TYPE["body"])
-            + pill(c, PADDING, 195, 161, p.OLYMPIADS, 35))
+            + pill(c, PADDING, 163, 161, p.OLYMPIADS, 35))
     right = (panel(c, height)
              + text(PADDING, 35, "WORKSPACE / CODE", c["muted"], TYPE["eyebrow"])
              + LAPTOP.format(**c)
              + text(PADDING, 85, "Dev setup", c["text"], TYPE["title"])
              + text(PADDING, 119, "Code, study, and build.", c["muted"], TYPE["body"])
              + text(PADDING, 144, "My everyday workspace.", c["muted"], TYPE["body"])
-             + pill(c, PADDING, 195, 76, "VS Code", 35)
-             + pill(c, 108, 195, 91, "Git / GitHub", 119))
+             + pill(c, PADDING, 163, 76, "VS Code", 35)
+             + pill(c, 108, 163, 91, "Git / GitHub", 119))
     desc = (f"GPA {p.GPA}. AP (Advanced Placement) Computer Science at {p.SCHOOL}. "
             f"{p.OLYMPIADS}. "
             "A developer workspace for code, study, and building. VS Code, Git, and GitHub.")
