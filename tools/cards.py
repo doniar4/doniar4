@@ -25,7 +25,7 @@ def header(theme):
         for label, _, _, tx, lit in chips)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="246" viewBox="0 0 1000 246" role="img" aria-labelledby="title desc">
   <title id="title">{esc(p.NAME)}</title>
-  <desc id="desc">Competitive programming, web development, and hardware. NIS student studying {p.AP}. GPA: {p.GPA}.</desc>
+  <desc id="desc">Competitive programming, web development, and hardware. NIS student studying {p.AP}. GPA {p.GPA}, SAT {p.SAT["total"]}, IELTS {p.IELTS["overall"]:.1f}.</desc>
   <rect x=".5" y=".5" width="999" height="245" rx="16" fill="{c["surface"]}" stroke="{c["line"]}"/>
   <path d="M44 43v158" stroke="{c["accent"]}" stroke-width="3" stroke-linecap="round"/>
   <g font-family="{FONT}">

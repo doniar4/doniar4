@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-v2.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/header-light-v2.svg">
-  <img alt="Aldiyar Idirov — competitive programming, web development, and hardware" src="assets/header-light-v2.svg" width="100%">
+  <img alt="Aldiyar Idirov — competitive programming, web development, and hardware. GPA 4.6, SAT 1600, IELTS 8.0." src="assets/header-light-v2.svg" width="100%">
 </picture>
 
 NIS student working on web applications and a device of my own. Learning through projects and programming olympiads.
