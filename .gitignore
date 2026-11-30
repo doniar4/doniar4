@@ -1,3 +1,4 @@
 # Local previews and verification artifacts
 /preview/
 .DS_Store
+__pycache__/
