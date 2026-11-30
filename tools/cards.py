@@ -86,7 +86,6 @@ def study(theme, mobile=False):
             + text(PADDING, 85, f"GPA {p.GPA}", c["text"], TYPE["title"])
             + text(PADDING, 119, p.AP, c["muted"], TYPE["body"])
             + text(PADDING, 144, p.SCHOOL, c["muted"], TYPE["body"])
-            + text(PADDING, 175, p.TRANSFER, c["accent"], TYPE["note"])
             + pill(c, PADDING, 195, 161, p.OLYMPIADS, 35))
     right = (panel(c, height)
              + text(PADDING, 35, "WORKSPACE / CODE", c["muted"], TYPE["eyebrow"])
@@ -97,6 +96,6 @@ def study(theme, mobile=False):
              + pill(c, PADDING, 195, 76, "VS Code", 35)
              + pill(c, 108, 195, 91, "Git / GitHub", 119))
     desc = (f"GPA {p.GPA}. AP (Advanced Placement) Computer Science at {p.SCHOOL}. "
-            f"Transfer to NIS Astana Nura in progress. {p.OLYMPIADS}. "
+            f"{p.OLYMPIADS}. "
             "A developer workspace for code, study, and building. VS Code, Git, and GitHub.")
     return document(*size(height, mobile), "Study and workspace", desc, pair(c, height, left, right, mobile))
