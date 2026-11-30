@@ -171,5 +171,5 @@ def scores(theme, mobile=False):
     bands = ", ".join(f"{band:.1f} in {name}" for name, band in ielts["bands"])
     desc = (f'SAT {sat["total"]} out of {sat["max"]}: {sections}. '
             f'IELTS overall band {ielts["overall"]:.1f}, with {bands}.')
-    body = pair(c, SCORE_HEIGHT, sat_card(c), ielts_card(c), mobile)
+    body = METER_STYLE + pair(c, SCORE_HEIGHT, sat_card(c), ielts_card(c), mobile)
     return document(*size(SCORE_HEIGHT, mobile), "Test scores", desc, body)
