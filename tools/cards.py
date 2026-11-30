@@ -1,7 +1,7 @@
 """Card templates. Each function returns a finished SVG for one theme."""
 
 import facts as p
-from svg import chip_width, document, esc, num, text
+from svg import METER_STYLE, chip_width, document, esc, meter, num, text
 from tokens import CARD_WIDTH, FONT, PADDING, RADIUS, ROW_GAP, STACK_GAP, THEMES, TYPE
 
 
@@ -111,3 +111,42 @@ def study(theme, mobile=False):
             f"{p.OLYMPIADS}. "
             "A developer workspace for code, study, and building. VS Code, Git, and GitHub.")
     return document(*size(height, mobile), "Study and workspace", desc, pair(c, height, left, right, mobile))
+
+
+SCORE_HEIGHT = 212
+METER_WIDTH = CARD_WIDTH - PADDING * 2 - 1
+
+
+def score_line(c, value, unit):
+    """The large result with its scale beside it, e.g. 1600 / 1600."""
+    s = TYPE["score"]
+    return (f'<text x="{PADDING}" y="88" fill="{c["text"]}" font-size="{s["size"]}" font-weight="{s["weight"]}" '
+            f'letter-spacing="{num(s["tracking"])}">{esc(value)}<tspan dx="10" fill="{c["muted"]}" '
+            f'font-size="18" font-weight="500" letter-spacing="0">{esc(unit)}</tspan></text>')
+
+
+def badge(c, label):
+    """A chip pinned to the top right corner of a card."""
+    return pill(c, CARD_WIDTH - PADDING - 1 - chip_width(label), 18, label)[0]
+
+
+def meter_rows(c, rows, steps, start, delay):
+    """Labelled meters, one per section or skill."""
+    out = ""
+    for k, (label, value, filled) in enumerate(rows):
+        y = 124 + k * 42
+        out += (text(PADDING, y, label, c["muted"], TYPE["note"])
+                + text(PADDING + METER_WIDTH, y, value, c["text"], {"size": 13, "weight": 650}, text_anchor="end")
+                + meter(PADDING, y + 9, METER_WIDTH, steps, filled, c["chip"], c["accent"], delay + k * start))
+    return out
+
+
+def sat_card(c):
+    sat = p.SAT
+    # Each section is scored 200 to 800 in steps of 10; the meter shows the six 100-point steps.
+    rows = [(name, str(score), (score - 200) / 100) for name, score in sat["sections"]]
+    return (panel(c, SCORE_HEIGHT)
+            + text(PADDING, 35, "TEST / SAT", c["muted"], TYPE["eyebrow"])
+            + badge(c, "Perfect score" if sat["total"] == sat["max"] else "Digital SAT")
+            + score_line(c, str(sat["total"]), f'/ {sat["max"]}')
+            + meter_rows(c, rows, 6, .3, .15))
