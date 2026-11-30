@@ -42,3 +42,21 @@ def document(width, height, title, desc, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">'
             f'<title id="title">{esc(title)}</title><desc id="desc">{esc(desc)}</desc>{body}</svg>\n')
+
+
+# Approximate glyph widths (Helvetica, in 1/1000 em) for sizing chips. System
+# fonts on macOS and Windows run a little wider, so measure() adds 12%.
+_WIDE = {" ": 278, ".": 278, "/": 278, "&": 667, "I": 278, "i": 222, "l": 222, "j": 222, "t": 278,
+         "f": 278, "r": 333, "m": 833, "w": 722, "M": 833, "W": 944, "c": 500, "s": 500, "k": 500,
+         "v": 500, "x": 500, "y": 500, "z": 500, "J": 500, "L": 556, "T": 611, "F": 611, "Z": 611,
+         "E": 667, "B": 667, "K": 667, "P": 667, "S": 667, "V": 667, "X": 667, "Y": 667, "A": 667,
+         "C": 722, "D": 722, "H": 722, "N": 722, "R": 722, "U": 722, "G": 778, "O": 778, "Q": 778}
+
+
+def measure(label, size, bold=False):
+    units = sum(_WIDE.get(ch, 556) for ch in label)
+    return units / 1000 * size * (1.17 if bold else 1.12)
+
+
+def chip_width(label, size=11, bold=False, padding=13):
+    return round(measure(label, size, bold) + padding * 2)
