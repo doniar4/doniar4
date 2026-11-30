@@ -17,6 +17,8 @@ def outputs():
         yield f"header-{theme}-v2.svg", cards.header(theme)
         yield f"study-workspace-v2-{theme}.svg", cards.study(theme)
         yield f"study-workspace-v2-mobile-{theme}.svg", cards.study(theme, mobile=True)
+        yield f"test-scores-{theme}.svg", cards.scores(theme)
+        yield f"test-scores-mobile-{theme}.svg", cards.scores(theme, mobile=True)
 
 
 def main(check):
