@@ -1,24 +1,24 @@
 """Card templates. Each function returns a finished SVG for one theme."""
 
 import facts as p
-from svg import document, esc, num, text
+from svg import chip_width, document, esc, num, text
 from tokens import CARD_WIDTH, FONT, PADDING, RADIUS, ROW_GAP, STACK_GAP, THEMES, TYPE
 
 
 def header(theme):
     c = THEMES[theme]
-    chips = [
-        # label, x, width, label x, highlighted
-        (p.AP, 67, 155, 80, False),
-        ("NIS Hub", 231, 79, 247, False),
-        (f"GPA {p.GPA}", 319, 88, 332, True),
-    ]
+    labels = [(p.AP, False), ("NIS Hub", False), (f"GPA {p.GPA}", True)]
+    chips, x = [], 67
+    for label, lit in labels:
+        width = chip_width(label, bold=lit)
+        chips.append((label, x, width, x + width / 2, lit))
+        x += width + 9
     boxes = "\n".join(
         f'      <rect x="{x}" y="178" width="{w}" height="25" rx="6"'
         + (f' fill="{c["chip"]}"' if lit else "") + "/>"
         for _, x, w, _, lit in chips)
     labels = "\n".join(
-        f'      <text x="{tx}" y="195"'
+        f'      <text x="{num(tx)}" y="195"'
         + (f' fill="{c["accent"]}" font-weight="600"' if lit else "") + f">{esc(label)}</text>"
         for label, _, _, tx, lit in chips)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="246" viewBox="0 0 1000 246" role="img" aria-labelledby="title desc">
@@ -33,7 +33,7 @@ def header(theme):
     <g fill="none" stroke="{c["line"]}">
 {boxes}
     </g>
-    <g fill="{c["muted"]}" font-size="11" font-weight="500">
+    <g fill="{c["muted"]}" font-size="11" font-weight="500" text-anchor="middle">
 {labels}
     </g>
   </g>
@@ -52,9 +52,21 @@ def panel(c, height):
             f'fill="{c["surface"]}" stroke="{c["line"]}"/>')
 
 
-def pill(c, x, y, width, label, label_x):
+def pill(c, x, y, label):
+    """A filled chip whose width follows its label; the label is centred so it fits any system font."""
+    width = chip_width(label)
     return (f'<rect x="{x}" y="{y}" width="{width}" height="25" rx="6" fill="{c["chip"]}"/>'
-            + text(label_x, y + 17, label, c["accent"], TYPE["chip"]))
+            + text(x + width / 2, y + 17, label, c["accent"], TYPE["chip"], text_anchor="middle")), width
+
+
+def chips(c, x, y, labels, gap=8):
+    """A row of chips, left to right."""
+    out = ""
+    for label in labels:
+        svg, width = pill(c, x, y, label)
+        out += svg
+        x += width + gap
+    return out
 
 
 def pair(c, height, left, right, mobile):
@@ -87,15 +99,14 @@ def study(theme, mobile=False):
             + text(PADDING, 85, f"GPA {p.GPA}", c["text"], TYPE["title"])
             + text(PADDING, 119, p.AP, c["muted"], TYPE["body"])
             + text(PADDING, 144, p.SCHOOL, c["muted"], TYPE["body"])
-            + pill(c, PADDING, 163, 161, p.OLYMPIADS, 35))
+            + pill(c, PADDING, 163, p.OLYMPIADS)[0])
     right = (panel(c, height)
              + text(PADDING, 35, "WORKSPACE / CODE", c["muted"], TYPE["eyebrow"])
              + LAPTOP.format(**c)
              + text(PADDING, 85, "Dev setup", c["text"], TYPE["title"])
              + text(PADDING, 119, "Code, study, and build.", c["muted"], TYPE["body"])
              + text(PADDING, 144, "My everyday workspace.", c["muted"], TYPE["body"])
-             + pill(c, PADDING, 163, 76, "VS Code", 35)
-             + pill(c, 108, 163, 91, "Git / GitHub", 119))
+             + chips(c, PADDING, 163, ["VS Code", "Git / GitHub"]))
     desc = (f"GPA {p.GPA}. AP (Advanced Placement) Computer Science at {p.SCHOOL}. "
             f"{p.OLYMPIADS}. "
             "A developer workspace for code, study, and building. VS Code, Git, and GitHub.")
